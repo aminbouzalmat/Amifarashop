@@ -1,11 +1,11 @@
 # KI-Bilder für den Amifara-Shop – Prompts für Nano Banana (Gemini)
 
-So geht's:
-1. gemini.google.com öffnen (oder aistudio.google.com), Bildmodell „Nano Banana“ wählen.
-2. Das passende Produktfoto als Referenz anhängen. Die Fotos findest du im Shopify-Admin unter
-   Inhalte → Dateien (z. B. `bordeaux-freisteller.jpg`).
-3. Den Prompt unten hineinkopieren. Ist das Glas nicht exakt getroffen: „Keep the glass exactly as in the reference“ nachschieben.
-4. Fertige Bilder in Shopify unter Inhalte → Dateien hochladen und mir „fertig“ schreiben. Ich baue sie dann ein.
+So geht's (wie bei deinem Video-Skill, über Google Flow):
+1. Google Flow öffnen → Bild erstellen → Modell **Nano Banana Pro**.
+2. Das genannte Produktfoto als Referenz anhängen (die Fotos habe ich dir mitgeschickt, z. B. `bordeaux-freisteller.jpg`).
+3. Den Prompt unten hineinkopieren. Format: 16:9 für alle Querformate, 1:1 für die quadratischen. Ich schneide passend zu.
+4. Ist das Glas nicht exakt getroffen: „Keep the glass exactly as in the reference“ nachschieben.
+5. Fertige Bilder hier in den Chat schicken (oder in Shopify unter Inhalte → Dateien hochladen). Ich sage dir zu jedem Bild, ob es passt, und baue die guten ein.
 
 Gilt für jeden Prompt (immer mitkopieren):
 
