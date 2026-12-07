@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Michroma;src:url(node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:Manrope;font-weight:400;src:url(node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:Manrope;font-weight:600;src:url(node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:Manrope;font-weight:700;src:url(node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2) format('woff2');}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#overlay{position:absolute;inset:0}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"><canvas id="bg"></canvas><canvas id="gl"></canvas><canvas id="fx"></canvas><div id="overlay"></div></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const W = +q.get('w'), H = +q.get('h');
+const stage = document.getElementById('stage');
+stage.style.width = W + 'px'; stage.style.height = H + 'px';
+for (const id of ['bg','gl','fx']) { const c = document.getElementById(id); c.width = W; c.height = H; }
+try {
+  await document.fonts.load('40px Michroma'); await document.fonts.load('600 20px Manrope');
+  const mod = await import('./scenes/' + q.get('scene') + '.js?v=' + Date.now());
+  await mod.default({ W, H, q, bg: document.getElementById('bg'), gl: document.getElementById('gl'), fx: document.getElementById('fx'), overlay: document.getElementById('overlay') });
+  window.__done = 'ok';
+} catch (e) { window.__done = 'ERR ' + e.stack; }
+</script></body></html>

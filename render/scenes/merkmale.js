@@ -1,0 +1,33 @@
+import * as THREE from 'three';
+import { makeGlass } from '../lib/glass.js';
+import { makeRenderer, studioEnv, keyLight, contactShadow, sweep, plinth, travertine, berrySprig, placeGobo, vase, renderDOF } from '../lib/stage.js';
+import { grain, vignette } from '../lib/fx.js';
+export default async function ({ W, H, gl, fx }) {
+  const r = makeRenderer(gl, W, H);
+  r.toneMappingExposure = 1.0;
+  const scene = new THREE.Scene();
+  scene.environment = studioEnv(r, { wall: '#d9cabd' });
+  scene.environmentIntensity = 0.95;
+  scene.add(sweep('#efe6dc', { depth: 160 }));
+  const key = keyLight(scene, { pos: [-60, 52, 34], target: [-2, 10, -4], intensity: 3.3, color: '#fff1e2', size: 60, radius: 9 });
+  key.shadow.mapSize.set(2048, 2048);
+  placeGobo(scene, key, { w: 58, h: 76, bars: 1, rows: 1, thick: 2.2, t: 0.35 });
+  scene.add(new THREE.HemisphereLight('#fff6ee', '#cdb6a3', 0.85));
+  const pl = plinth({ r: 11, h: 4.2, color: '#e8dccd', map: travertine({ bands: 0, elong: 0 }) });
+  scene.add(pl);
+  const g = makeGlass({ color: 'bordeaux', explode: 0.55, lidTilt: 0.16 });
+  g.position.set(0, 4.2, 0);
+  g.rotation.y = -0.4;
+  scene.add(g);
+  const cs = contactShadow(5.4, 0.6); cs.position.y = 4.22; scene.add(cs);
+  const b = berrySprig({ length: 44, berries: 110, seed: 11, spread: 9 });
+  b.scale.setScalar(0.62);
+  const v = vase({ color: '#ece4da', h: 15 }); v.position.set(21, 0, -16); scene.add(v);
+  b.position.set(21, 13.5, -16); b.rotation.set(0, 0.9, -0.12); scene.add(b);
+  const b2 = berrySprig({ length: 36, berries: 70, seed: 23, spread: 8 }); b2.scale.setScalar(0.6);
+  b2.position.set(21, 13.5, -16); b2.rotation.set(0.2, -0.6, 0.32); scene.add(b2);
+  const cam = new THREE.PerspectiveCamera(19, W / H, 1, 1000);
+  cam.position.set(4, 17, 100); cam.lookAt(2, 13.8, 0);
+  renderDOF(r, scene, cam, { focus: 100, aperture: 0.0001, maxblur: 0.004 });
+  grain(fx, 3.5); vignette(fx, 0.16, '60,30,20', 0.5);
+}
